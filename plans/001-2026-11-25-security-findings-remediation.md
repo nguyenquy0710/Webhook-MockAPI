@@ -157,13 +157,13 @@ Chạy toàn bộ test, retest theo báo cáo (local; production theo câu hỏi
 | 6 | R-02, N-08 CSRF, logout POST | xong | 2026-11-25 14:35 | 2026-11-25 14:38 | 3 | ước lượng 5; commit `a6ea4eb` |
 | 7 | R-03, N-05 che log, curl | xong | 2026-11-25 15:50 | 2026-11-25 15:53 | 3 | ước lượng 4; commit `3f29908`, mốc chưa xác nhận |
 | 8 | N-04 validate restore | xong | 2026-11-25 15:53 | 2026-11-25 15:55 | 2 | ước lượng 1.5; commit `03cfd30`, mốc chưa xác nhận |
-| 9 | R-04 Swagger | chưa làm | | | | 2 |
-| 10 | R-07 lỗi, sort, size | chưa làm | | | | 3 |
-| 11 | R-08 rate limit | chưa làm | | | | 3 |
-| 12 | R-10, N-06 mật khẩu | chưa làm | | | | 1.5 |
-| 13 | R-09 SRI, header | chưa làm | | | | 3 |
+| 9 | R-04 Swagger | xong | | | | ước lượng 2; commit `59e9c85`, mốc giờ không ghi |
+| 10 | R-07 lỗi, sort, size | xong | | | | ước lượng 3; commit `dc72dac` |
+| 11 | R-08 rate limit | xong | | | | ước lượng 3; commit `ce86291` |
+| 12 | R-10, N-06 mật khẩu | xong | | | | ước lượng 1.5; commit `1ae720c` |
+| 13 | R-09 SRI, header | xong | | | | ước lượng 3; commit `67c3e7e` |
 | 14 | Vận hành ngoài repo | chưa làm | | | | không tính giờ dev |
-| 15 | STOMP, nghiệm thu, tài liệu | chưa làm | | | | 3 |
+| 15 | STOMP, nghiệm thu, tài liệu | xong (phần repo) | | | | ước lượng 3; commits `e8aca66`, `364d383`; 173 test đạt 2026-12-02; retest production chờ câu hỏi 7 |
 | **Tổng** | | | | | **32** | = 0.5h · Ước lượng: 38.5 |
 
 Ước lượng là phán đoán theo mô hình AI làm + DEV review, vì baseline không có dòng riêng cho sửa lỗi bảo mật.
@@ -186,12 +186,13 @@ Chạy toàn bộ test, retest theo báo cáo (local; production theo câu hỏi
 - [x] Mọi POST/DELETE dùng cookie thiếu token → 403; mock và MCP vẫn chạy (6)
 - [x] Secret trong header không xuất hiện ở REST, view, Excel, MCP với log mới (7)
 - [x] Restore sai → 400, không lưu gì (8)
-- [ ] Swagger user khác/anonymous bị chặn (9)
-- [ ] Không còn 500 cho các input R-07; `sort` lạ → 400; anonymous → 401 (10)
-- [ ] Vượt ngưỡng login/register → 429 (11)
-- [ ] Mật khẩu yếu hoặc không khớp bị từ chối (12)
-- [ ] Tài nguyên CDN có SRI (13); tài khoản thử nghiệm đã dọn (14)
-- [ ] Subscribe topic người khác bị chặn; `./mvnw test` đạt (15)
+- [x] Swagger user khác/anonymous bị chặn (9)
+- [x] Không còn 500 cho các input R-07; `sort` lạ → 400; anonymous → 401 (10)
+- [x] Vượt ngưỡng login/register → 429 (11)
+- [x] Mật khẩu yếu hoặc không khớp bị từ chối (12)
+- [x] Tài nguyên CDN có SRI (13)
+- [ ] Tài khoản thử nghiệm đã dọn (14, ngoài repo)
+- [x] Subscribe topic người khác bị chặn; `./mvnw test` đạt (15)
 
 ## 6. Câu hỏi / Phụ thuộc
 
@@ -215,3 +216,4 @@ Chạy toàn bộ test, retest theo báo cáo (local; production theo câu hỏi
 - 2026-11-25: bước 4 `8e30e81`, tài liệu `cadf279`, đã push PR #54; build-test đạt, SonarCloud fail (rating), chưa merge. Bước 7–8 đã làm, 142 test đạt, chưa commit.
 - 2026-11-25: theo yêu cầu "tắt h2-console cho app luôn": loại hẳn `H2ConsoleAutoConfiguration` (thay cho tắt mặc định + ADMIN của bước 2), bỏ cấu hình và rule liên quan, cập nhật tài liệu. 141 test đạt; ép bật bằng biến môi trường vẫn 404. Chưa commit. Hệ quả: hết backup online bằng console. Kiểm tra thụ động 19:28: production vẫn mở console và chưa có bản vá.
 - 2026-11-25: commit `3f29908`, `03cfd30`, `eca000c` (gỡ H2 console), `b50f336`; PR #54 **đã merge** vào `coding` (người dùng đồng ý dù SonarCloud đỏ; 3 cảnh báo còn lại là chủ đích hoặc không áp dụng). Chưa deploy production.
+- 2026-12-02: đối chiếu git: bước 9–13 và STOMP đã commit từ 2026-11-25 nhưng plan chưa cập nhật; chạy `./mvnw test` 173 đạt. Còn lại: bước 14 (hạ tầng/DBA), tiêu chí R-05 (redirect HTTPS ở proxy), retest production, merge nhánh `local/security-plan`.
