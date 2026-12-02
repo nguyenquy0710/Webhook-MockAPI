@@ -175,6 +175,7 @@ public class RequestUtils {
 
     // Tạo context chứa thông tin từ request
     Map<String, Object> context = RequestUtils.extractRequestContext(request, statusCode);
+    TemplateRandom generated = TemplateRandom.forRequest(request);
 
     // Thay thế biến trong template: {{headers.User-Agent}}, {{params.name}}, ...
     Pattern pattern = Pattern.compile("\\{\\{([^}]+)}}");
@@ -184,6 +185,11 @@ public class RequestUtils {
     while (matcher.find()) {
       try {
         String expr = matcher.group(1); // e.g., headers.cookie
+        if (TemplateRandom.handles(expr)) {
+          String value = generated.resolve(expr);
+          matcher.appendReplacement(sb, Matcher.quoteReplacement(value != null ? value : matcher.group(0)));
+          continue;
+        }
         String[] parts = expr.split("\\.", -1); // dùng -1 để giữ mọi phần
         Object value = context.get(parts[0]);
 

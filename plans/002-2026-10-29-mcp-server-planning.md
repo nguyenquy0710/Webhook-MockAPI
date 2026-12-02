@@ -1,7 +1,7 @@
 ---
 type: feature
 complexity: high
-status: in_progress
+status: completed
 related_issues: [QUYIT-989]
 related_prs: [#48]
 estimated_hours: ~340-575 (43-72 person-days, gồm QA và PM; đã tính thêm UI ở mục "Thiết kế UI")
@@ -225,3 +225,10 @@ Timeline: 1 dev khoảng 11–18 tuần, 2 dev khoảng 5,5–9 tuần; riêng p
 - **Nhật ký thao tác:** mọi lần gọi hiện đúng trong MCP Activity, tool ghi có nhãn `write`, nhưng cột Client hiện **"node"** (User-Agent của Node) thay vì tên Inspector. Tên client thật chỉ có trong `clientInfo` của `initialize`, mà server stateless không giữ lại giữa các request. Cải tiến có thể làm: nhận diện client từ `Mcp-Session-Id` (cần session) hoặc từ tên đặt cho token.
 - **Log ứng dụng:** không có lỗi hay cảnh báo mới do MCP (chỉ cảnh báo có sẵn của Flyway và open-in-view).
 - **Việc còn lại sau lần thử:** Claude Code và Cursor, kiểm tra cú pháp tab Connect với tài liệu của từng client, cân nhắc tên client trong nhật ký, và chuyển trạng thái Jira.
+
+## Cập nhật 2026-12-02 (chốt hoàn thành)
+
+- Người dùng yêu cầu chuyển plan sang `completed` (xác nhận ngày 2026-12-02); triển khai M1–M8 đã xong từ đợt 2026-10-29, 112 test pass, đã thử với MCP Inspector.
+- **Việc còn lại, không chặn việc hoàn thành:** thử với Claude Code và Cursor thật; đối chiếu cú pháp tab "Connect a client" với tài liệu hiện hành; cập nhật `docs/specs/ui-ux.md` (huy hiệu `write`, khối mã trong card); chưa tick vì chưa có xác nhận hay bằng chứng.
+- **Tùy chọn chưa làm:** quyền đọc/ghi theo token, admin xem activity mọi user, tên client thật trong nhật ký, OAuth.
+- Jira QUYIT-989 đã Done từ 2026-10-29; chỉ thêm comment, không chuyển trạng thái.
