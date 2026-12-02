@@ -116,7 +116,7 @@ public final class TemplateRandom {
     double min = Double.parseDouble(args[0]);
     double max = Double.parseDouble(args[1]);
     int scale = args.length == 3 ? Integer.parseInt(args[2]) : 2;
-    if (!(min <= max) || Double.isInfinite(max - min) || scale < 0 || scale > 10) {
+    if (Double.isNaN(min) || Double.isNaN(max) || min > max || Double.isInfinite(max - min) || scale < 0 || scale > 10) {
       throw new IllegalArgumentException();
     }
     double value = min == max ? min : random.nextDouble(min, max);

@@ -82,7 +82,7 @@ class TemplateRandomTest {
   @Test
   void invalidArgumentsKeepTheVariable() {
     for (String bad : new String[] {"{{random.number(5;1)}}", "{{random.number(a;b)}}", "{{random.number(1)}}",
-        "{{random.enum()}}", "{{random.string(0)}}", "{{random.hex(5000)}}", "{{random.float(2;1)}}", "{{random.nope}}",
+        "{{random.enum()}}", "{{random.string(0)}}", "{{random.hex(5000)}}", "{{random.float(2;1)}}", "{{random.float(NaN;1)}}", "{{random.nope}}",
         "{{now.later}}"}) {
       assertEquals(bad, render(bad));
     }
