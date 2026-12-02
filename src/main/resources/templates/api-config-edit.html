@@ -315,10 +315,10 @@
           $('failureStatusCodes').value = codes.join(','); sync();
         });
 
-        // {{variable}} placeholders are ignored when checking JSON validity
+        // {{variable}} counts as 0 so both "{{v}}" and an unquoted {{random.number(1;9)}} are valid
         function validJson(text) {
           if (!text.trim()) return true;
-          try { JSON.parse(text.replace(/\{\{[^}]*\}\}/g, 'x')); return true; } catch (err) { return false; }
+          try { JSON.parse(text.replace(/\{\{[^}]*\}\}/g, '0')); return true; } catch (err) { return false; }
         }
         document.querySelectorAll('[data-format]').forEach(function (b) {
           b.addEventListener('click', function () {
