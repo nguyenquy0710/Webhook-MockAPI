@@ -1,5 +1,6 @@
 package vn.autobot.webhook.utils;
 
+import org.springframework.data.domain.PageRequest;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import java.net.URLDecoder;
@@ -23,6 +24,11 @@ import java.util.stream.Collectors;
  */
 @Slf4j
 public class RequestUtils {
+
+  /** Page request from query parameters, brought into range: size 1-200, page from 0. */
+  public static PageRequest pageRequest(int page, int size) {
+    return PageRequest.of(Math.max(0, Math.min(page, 1_000_000)), Math.max(1, Math.min(size, 200)));
+  }
 
   /**
    * Extracts relevant information from the HttpServletRequest and returns it as a
@@ -169,6 +175,7 @@ public class RequestUtils {
 
     // Tạo context chứa thông tin từ request
     Map<String, Object> context = RequestUtils.extractRequestContext(request, statusCode);
+    TemplateRandom generated = TemplateRandom.forRequest(request);
 
     // Thay thế biến trong template: {{headers.User-Agent}}, {{params.name}}, ...
     Pattern pattern = Pattern.compile("\\{\\{([^}]+)}}");
@@ -178,6 +185,11 @@ public class RequestUtils {
     while (matcher.find()) {
       try {
         String expr = matcher.group(1); // e.g., headers.cookie
+        if (TemplateRandom.handles(expr)) {
+          String value = generated.resolve(expr);
+          matcher.appendReplacement(sb, Matcher.quoteReplacement(value != null ? value : matcher.group(0)));
+          continue;
+        }
         String[] parts = expr.split("\\.", -1); // dùng -1 để giữ mọi phần
         Object value = context.get(parts[0]);
 

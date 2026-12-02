@@ -36,13 +36,13 @@
 |-------|----------|-------------|
 | Username | Yes | 3-20 characters, alphanumeric + underscore/hyphen |
 | Email | Yes | Valid email address |
-| Password | Yes | Minimum 6 characters |
+| Password | Yes | Minimum 8 characters |
 | Confirm Password | Yes | Must match password |
 
 ### Validation Rules
 - Username must be unique
 - Email must be unique and valid format
-- Password must be at least 6 characters
+- Password must be at least 8 characters
 - Password and confirm password must match
 
 ### After Registration
@@ -135,6 +135,30 @@
 | `{{status}}` | Response status | `{{status}}` |
 | `{{remoteAddr}}` | Client IP | `{{remoteAddr}}` |
 | `{{cookies.*}}` | Cookie values | `{{cookies.session}}` |
+
+### Generated Values
+
+Each call gets new values. The request log stores the same values that the caller received.
+Arguments go in parentheses, separated by `;`.
+
+| Variable | Value | Example output |
+|----------|-------|----------------|
+| `{{random.number(x;y)}}` | Whole number from x to y, both included | `{{random.number(1;100)}}` → `42` |
+| `{{random.float(x;y;n)}}` | Decimal from x to y with n decimals (default 2) | `{{random.float(0;1;3)}}` → `0.517` |
+| `{{random.enum(A;B;C)}}` | One of the listed values | `{{random.enum(PENDING;PAID)}}` → `PAID` |
+| `{{random.boolean}}` | `true` or `false` | |
+| `{{random.uuid}}` | UUID version 4 | |
+| `{{random.uuid7}}` | UUID version 7 (time-ordered) | `019ade3c-7b4e-7a1f-9c2d-5e8f0a1b2c3d` |
+| `{{random.ipv4}}` / `{{random.ipv6}}` | IP address | `203.0.113.17` |
+| `{{random.userAgent}}` | A common browser or client User-Agent | |
+| `{{random.string(n)}}` | Letters and digits, n characters (default 16, max 1000) | |
+| `{{random.hex(n)}}` | Hexadecimal, n characters (default 16, max 1000) | |
+| `{{random.email}}` | Address at `example.com` | `k3x9q0w2ab@example.com` |
+| `{{now.iso}}` / `{{now.epoch}}` / `{{now.epochMs}}` | Current time: ISO 8601 UTC, Unix seconds, Unix milliseconds | |
+
+- Variables are replaced as plain text: `"count": {{random.number(1;10)}}` gives a JSON number, `"count": "{{random.number(1;10)}}"` gives a string.
+- Invalid arguments (for example `x` greater than `y`) or an unknown name leave the variable unchanged in the response.
+- Enum values cannot contain `;`, `)` or `}`.
 
 ### Example Templates
 
