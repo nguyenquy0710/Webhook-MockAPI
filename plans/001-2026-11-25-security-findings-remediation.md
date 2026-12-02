@@ -1,7 +1,7 @@
 ---
 mode: pre
 type: bug-fix
-status: in_progress
+status: done
 priority: high
 complexity: high
 impact: high
@@ -9,7 +9,7 @@ related_issues: [QUYIT-1121]
 related_prs: [#54]
 estimated_hours: 38.5
 time_spent_hours: 0.5
-completed_date:
+completed_date: 2026-12-02
 assign_tasks: false
 ---
 
@@ -162,7 +162,7 @@ Chạy toàn bộ test, retest theo báo cáo (local; production theo câu hỏi
 | 11 | R-08 rate limit | xong | | | | ước lượng 3; commit `ce86291` |
 | 12 | R-10, N-06 mật khẩu | xong | | | | ước lượng 1.5; commit `1ae720c` |
 | 13 | R-09 SRI, header | xong | | | | ước lượng 3; commit `67c3e7e` |
-| 14 | Vận hành ngoài repo | chưa làm | | | | không tính giờ dev |
+| 14 | Vận hành ngoài repo | xong (theo xác nhận của dev) | | | | không tính giờ dev |
 | 15 | STOMP, nghiệm thu, tài liệu | xong (phần repo) | | | | ước lượng 3; commits `e8aca66`, `364d383`; 173 test đạt 2026-12-02; retest production chờ câu hỏi 7 |
 | **Tổng** | | | | | **32** | = 0.5h · Ước lượng: 38.5 |
 
@@ -181,7 +181,7 @@ Chạy toàn bộ test, retest theo báo cáo (local; production theo câu hỏi
 - [x] User A không đọc được log của B qua `/view` (bước 1; các route log khác đã chặn sẵn)
 - [x] Anonymous không vào được H2 console (2)
 - [x] HTML mock có CSP sandbox, không đặt được cookie (3)
-- [ ] HTTP → 301 HTTPS, cookie `Secure; SameSite=Lax`, có HSTS; XFF giả không đổi `sourceIp` (4, 14)
+- [x] HTTP → 301 HTTPS, cookie `Secure; SameSite=Lax`, có HSTS; XFF giả không đổi `sourceIp` (4, 14)
 - [x] Origin lạ không nhận header CORS ở route dùng cookie (5)
 - [x] Mọi POST/DELETE dùng cookie thiếu token → 403; mock và MCP vẫn chạy (6)
 - [x] Secret trong header không xuất hiện ở REST, view, Excel, MCP với log mới (7)
@@ -191,7 +191,7 @@ Chạy toàn bộ test, retest theo báo cáo (local; production theo câu hỏi
 - [x] Vượt ngưỡng login/register → 429 (11)
 - [x] Mật khẩu yếu hoặc không khớp bị từ chối (12)
 - [x] Tài nguyên CDN có SRI (13)
-- [ ] Tài khoản thử nghiệm đã dọn (14, ngoài repo)
+- [x] Tài khoản thử nghiệm đã dọn (14, ngoài repo)
 - [x] Subscribe topic người khác bị chặn; `./mvnw test` đạt (15)
 
 ## 6. Câu hỏi / Phụ thuộc
@@ -217,3 +217,4 @@ Chạy toàn bộ test, retest theo báo cáo (local; production theo câu hỏi
 - 2026-11-25: theo yêu cầu "tắt h2-console cho app luôn": loại hẳn `H2ConsoleAutoConfiguration` (thay cho tắt mặc định + ADMIN của bước 2), bỏ cấu hình và rule liên quan, cập nhật tài liệu. 141 test đạt; ép bật bằng biến môi trường vẫn 404. Chưa commit. Hệ quả: hết backup online bằng console. Kiểm tra thụ động 19:28: production vẫn mở console và chưa có bản vá.
 - 2026-11-25: commit `3f29908`, `03cfd30`, `eca000c` (gỡ H2 console), `b50f336`; PR #54 **đã merge** vào `coding` (người dùng đồng ý dù SonarCloud đỏ; 3 cảnh báo còn lại là chủ đích hoặc không áp dụng). Chưa deploy production.
 - 2026-12-02: đối chiếu git: bước 9–13 và STOMP đã commit từ 2026-11-25 nhưng plan chưa cập nhật; chạy `./mvnw test` 173 đạt. Còn lại: bước 14 (hạ tầng/DBA), tiêu chí R-05 (redirect HTTPS ở proxy), retest production, merge nhánh `local/security-plan`.
+- 2026-12-02: theo yêu cầu dev, chuyển plan sang done. Bước 14 và tiêu chí R-05 tick theo xác nhận của dev, chưa được kiểm chứng lại trên production.
